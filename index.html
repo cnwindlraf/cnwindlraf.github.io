@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rainbow Text Animation</title>
+    <style>
+        /* 变色动画，起始红色循环渐变 */
+        @keyframes colorChange {
+            0% { color: #ff0000; }
+            20% { color: #ff9900; }
+            40% { color: #ffff00; }
+            60% { color: #00cc22; }
+            80% { color: #0099ff; }
+            100% { color: #ff0000; }
+        }
+
+        /* 全局古早系统字体，老式Windows界面 */
+        * {
+            font-family: "MS Sans Serif", monospace;
+            font-size: 14px;
+        }
+
+        body {
+            background: #ffffff;
+            padding: 30px;
+        }
+
+        /* 顶部渐变标题 */
+        .auto-color-text {
+            font-size: 42px;
+            font-weight: bold;
+            animation: colorChange 10s linear infinite;
+            margin-bottom: 25px;
+        }
+
+        /* 复古窗口面板 */
+        .old-window {
+            border: 2px outset #cccccc;
+            background: #f0f0f0;
+            padding: 20px;
+            max-width: 600px;
+        }
+
+        /* 凹陷老式输入框 */
+        .old-input {
+            border: 2px inset #aaaaaa;
+            background: white;
+            padding: 4px 6px;
+            margin: 8px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* 凸起复古按钮 */
+        .old-btn {
+            border: 2px outset #dddddd;
+            background: #e8e8e8;
+            padding: 4px 12px;
+            cursor: pointer;
+            margin-right: 6px;
+            margin-top: 6px;
+        }
+        .old-btn:active {
+            border-style: inset;
+        }
+
+        /* 提示文本 */
+        .tip-text {
+            margin: 15px 0 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部渐变标题 -->
+    <div class="auto-color-text">Welcome to my website!</div>
+
+    <!-- 古早复古窗口 -->
+    <div class="old-window">
+        <!-- 页面访问次数模块 -->
+        <div class="old-input">Page Visits: <span id="visitNum">0</span></div>
+        <p class="tip-text">This counter records how many times you visited this page</p>
+
+        <hr style="margin:20px 0; border:1px inset #aaa;">
+
+        <!-- 点击计数模块 -->
+        <div class="old-input">Clicks: <span id="countNum">0</span></div>
+        <p class="tip-text">Click the button and the points will be increased by one</p>
+        <button class="old-btn" id="countBtn">Add Click Count</button>
+
+        <hr style="margin:20px 0; border:1px inset #aaa;">
+
+        <!-- 随机数字生成+复制模块 -->
+        <p class="tip-text">Random 16-digit number generator</p>
+        <input class="old-input" id="randomNumBox" readonly placeholder="Generated number will show here">
+        <br>
+        <button class="old-btn" id="genBtn">Generate Random Number</button>
+        <button class="old-btn" id="copyBtn">Copy All Text</button>
+
+        <hr style="margin:20px 0; border:1px inset #aaa;">
+
+        <!-- 随机颜文字生成区域 -->
+        <p class="tip-text">Random Kaomoji Emoticon Generator</p>
+        <input class="old-input" id="kaomojiBox" readonly placeholder="Random emoticon displays here">
+        <br>
+        <button class="old-btn" id="genKaomojiBtn">Generate Random Emoticon</button>
+        <button class="old-btn" id="copyKaomojiBtn">Copy Emoticon</button>
+
+        <hr style="margin:20px 0; border:1px inset #aaa;">
+
+        <!-- 新增1：随机RGB颜色生成器 -->
+        <p class="tip-text">Random RGB Color Code Generator</p>
+        <input class="old-input" id="colorBox" readonly placeholder="RGB color value here">
+        <br>
+        <button class="old-btn" id="genColorBtn">Generate RGB Color</button>
+        <button class="old-btn" id="copyColorBtn">Copy Color Code</button>
+
+        <hr style="margin:20px 0; border:1px inset #aaa;">
+
+        <!-- 新增2：掷骰子模拟器 -->
+        <p class="tip-text">Dice Roller (1~6)</p>
+        <div class="old-input">Dice Result: <span id="diceNum">-</span></div>
+        <button class="old-btn" id="rollDiceBtn">Roll The Dice</button>
+
+        <hr style="margin:20px 0; border:1px inset #aaa;">
+
+        <!-- 新增3：8位随机密码生成器 -->
+        <p class="tip-text">8-Character Random Password Generator</p>
+        <input class="old-input" id="pwdBox" readonly placeholder="Secure random password">
+        <br>
+        <button class="old-btn" id="genPwdBtn">Create Password</button>
+        <button class="old-btn" id="copyPwdBtn">Copy Password</button>
+
+        <hr style="margin:20px 0; border:1px inset #aaa;">
+
+        <!-- 新增4：简易秒表计时器 -->
+        <p class="tip-text">Simple Stopwatch Timer</p>
+        <div class="old-input">Time: <span id="timerText">00:00.00</span></div>
+        <button class="old-btn" id="timerStart">Start</button>
+        <button class="old-btn" id="timerPause">Pause</button>
+        <button class="old-btn" id="timerReset">Reset</button>
+    </div>
+
+    <script>
+        // 1. 页面访问次数统计（本地持久存储）
+        let visitCount = localStorage.getItem('visitTotal') || 0;
+        visitCount = Number(visitCount) + 1;
+        localStorage.setItem('visitTotal', visitCount);
+        document.getElementById('visitNum').innerText = visitCount;
+
+        // 2. 点击计数功能
+        let count = 0;
+        const countBtn = document.getElementById('countBtn');
+        const countNum = document.getElementById('countNum');
+        countBtn.addEventListener('click', () => {
+            count++;
+            countNum.innerText = count;
+        });
+
+        // 3. 生成16位随机数字
+        const genBtn = document.getElementById('genBtn');
+        const randomNumBox = document.getElementById('randomNumBox');
+        genBtn.addEventListener('click', () => {
+            let randomStr = '';
+            for (let i = 0; i < 16; i++) {
+                randomStr += Math.floor(Math.random() * 10);
+            }
+            randomNumBox.value = randomStr;
+        });
+
+        // 4. 一键复制全部数字
+        const copyBtn = document.getElementById('copyBtn');
+        copyBtn.addEventListener('click', async () => {
+            randomNumBox.select();
+            await navigator.clipboard.writeText(randomNumBox.value);
+            alert('Copied successfully!');
+        });
+
+        // 5. 随机颜文字功能
+        const kaomojiList = [
+            "(◠‿◠)", "(¬_¬)", "(╯°□°）╯︵ ┻━┻", "(≧∇≦)", "(｡•́ω•̀｡)",
+            "(´･_･`)", "(>ω<)", "(・ω・)", "(✧ω✧)", "(￣▽￣)",
+            "(ಥ_ಥ)", "(╥﹏╥)", "(¬ω¬)", "(^_^)", "(T_T)",
+            "(>_<)", "(°ー°〃)", "(≧Д≦)", "(^o^)", "(─_─)",
+            "(◍•ᴗ•◍)", "(๑•̀ㅂ•́)و✧", "(¬ω¬)", "(•̀ω•́)", "(╬▔皿▔)",
+            "(￣ε(#￣)", "(°∀°)ﾉ", "(・∀・)", "(^ω^)", "(；´д｀)"
+        ];
+        const kaomojiBox = document.getElementById('kaomojiBox');
+        const genKaomojiBtn = document.getElementById('genKaomojiBtn');
+        const copyKaomojiBtn = document.getElementById('copyKaomojiBtn');
+        genKaomojiBtn.addEventListener('click', () => {
+            const randomIndex = Math.floor(Math.random() * kaomojiList.length);
+            kaomojiBox.value = kaomojiList[randomIndex];
+        });
+        copyKaomojiBtn.addEventListener('click', async () => {
+            if (!kaomojiBox.value) {
+                alert('Please generate an emoticon first!');
+                return;
+            }
+            kaomojiBox.select();
+            await navigator.clipboard.writeText(kaomojiBox.value);
+            alert('Emoticon copied to clipboard!');
+        });
+
+        // ========== 新增1：随机RGB颜色生成 ==========
+        const colorBox = document.getElementById('colorBox');
+        const genColorBtn = document.getElementById('genColorBtn');
+        const copyColorBtn = document.getElementById('copyColorBtn');
+        genColorBtn.addEventListener('click', () => {
+            const r = Math.floor(Math.random() * 256);
+            const g = Math.floor(Math.random() * 256);
+            const b = Math.floor(Math.random() * 256);
+            const rgb = `rgb(${r}, ${g}, ${b})`;
+            colorBox.value = rgb;
+        });
+        copyColorBtn.addEventListener('click', async () => {
+            if (!colorBox.value) {
+                alert('Generate color first!');
+                return;
+            }
+            colorBox.select();
+            await navigator.clipboard.writeText(colorBox.value);
+            alert('RGB code copied!');
+        });
+
+        // ========== 新增2：掷骰子 1-6 ==========
+        const diceNum = document.getElementById('diceNum');
+        const rollDiceBtn = document.getElementById('rollDiceBtn');
+        rollDiceBtn.addEventListener('click', () => {
+            const dice = Math.floor(Math.random() * 6) + 1;
+            diceNum.innerText = dice;
+        });
+
+        // ========== 新增3：8位随机密码（大小写+数字） ==========
+        const pwdBox = document.getElementById('pwdBox');
+        const genPwdBtn = document.getElementById('genPwdBtn');
+        const copyPwdBtn = document.getElementById('copyPwdBtn');
+        const pwdChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+        genPwdBtn.addEventListener('click', () => {
+            let pwd = "";
+            for(let i=0;i<8;i++){
+                const idx = Math.floor(Math.random() * pwdChars.length);
+                pwd += pwdChars[idx];
+            }
+            pwdBox.value = pwd;
+        });
+        copyPwdBtn.addEventListener('click', async () => {
+            if(!pwdBox.value){
+                alert('Generate password first!');
+                return;
+            }
+            pwdBox.select();
+            await navigator.clipboard.writeText(pwdBox.value);
+            alert('Password copied!');
+        });
+
+        // ========== 新增4：简易秒表 ==========
+        let timerInterval = null;
+        let timerStartStamp = 0;
+        let timerPassed = 0;
+        const timerText = document.getElementById('timerText');
+        const timerStart = document.getElementById('timerStart');
+        const timerPause = document.getElementById('timerPause');
+        const timerReset = document.getElementById('timerReset');
+        function formatTime(ms) {
+            const totalSec = Math.floor(ms / 1000);
+            const min = String(Math.floor(totalSec / 60)).padStart(2, '0');
+            const sec = String(totalSec % 60).padStart(2, '0');
+            const hundred = String(Math.floor((ms % 1000) / 10)).padStart(2, '0');
+            return `${min}:${sec}.${hundred}`;
+        }
+        timerStart.addEventListener('click', () => {
+            if(timerInterval) return;
+            timerStartStamp = Date.now() - timerPassed;
+            timerInterval = setInterval(() => {
+                timerPassed = Date.now() - timerStartStamp;
+                timerText.innerText = formatTime(timerPassed);
+            }, 10);
+        });
+        timerPause.addEventListener('click', () => {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        });
+        timerReset.addEventListener('click', () => {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            timerPassed = 0;
+            timerText.innerText = "00:00.00";
+        });
+    </script>
+</body>
+</html>
